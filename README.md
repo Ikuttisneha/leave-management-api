@@ -1,6 +1,6 @@
 # Leave Management API
 
-A production-style REST API for employee leave workflows: apply, manager approve/reject, and role-based leave history. Built with **TypeScript**, **Express**, **SQLite**, and **JWT** authentication — suitable to demo in technical interviews.
+ employee leave workflows: apply, manager approve/reject, and role-based leave history. Built with **TypeScript**, **Express**, **SQLite**, and **JWT** authentication — suitable to demo in technical interviews.
 
 ## Features
 
@@ -148,15 +148,6 @@ curl -s "http://localhost:3000/api/leaves?status=APPROVED" \
 | `npm start` | Run compiled build |
 | `npm run seed` | Insert demo data |
 | `npm test` | Run integration tests |
-
-## Interview talking points
-
-1. **Layered architecture** — controllers stay thin; services own business rules; repositories isolate SQL.
-2. **Role-based access** — JWT carries role; middleware enforces permissions at the route level.
-3. **Validation at the edge** — Zod schemas reject bad input before it hits services.
-4. **Consistent API responses** — `{ success, data }` / `{ success, error }` shape throughout.
-5. **Conflict detection** — date-range overlap query prevents double-booking leave.
-6. **Testability** — integration tests spin up the real app against an isolated SQLite file.
 
 ## License
 
